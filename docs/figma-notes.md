@@ -4,7 +4,7 @@ Source: Figma "Assignment" (view-only). Frames are 1440 wide. Assignment email: 
 
 ## Auth (done)
 Landing (lo-fi) -> modal over blurred landing: 3a email/phone, 3b existing pw (+recovery 1/2), 3c new pw, 3e OTP, 3f profile (photo/first/last/username, suggestions chips), 3g "Here's your website" (color + font picker, Complete Building the Website / Skip to Dashboard).
-Not built: crop-photo modal ("Upload failed / Try Again", crop after upload).
+Crop-photo modal: built (crop + zoom, and an "Upload failed / Try Again" state).
 
 ## Bookings frames (ids C0..C51)
 Shell: sidebar 260px (Creators.app logo; YOUR WEBSITE card creators.app/aanya; OVERVIEW Home/Bookings/Messages/Analytics; MAIN Brands & Work(3)/DM Automation/Scheduling Posts; MORE Wallet & Earnings/Learn & Earn; user Karina Dang karinadang.design@gmail.com). Main content width 1180, padding 28/40/48/40.

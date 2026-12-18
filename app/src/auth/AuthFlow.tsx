@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, KeyboardEvent } from 'react'
 import { BackButton, Button, FieldError, Modal, PasswordField, TextField } from '../components/ui'
+import PhotoCropper from './PhotoCropper'
 
 export type Profile = { firstName: string; lastName: string; username: string; photo: string | null }
 
@@ -371,6 +372,7 @@ function ProfileStep({ onDone }: { onDone: (p: Profile) => void }) {
   const [username, setUsername] = useState('')
   const [photo, setPhoto] = useState<string | null>(null)
   const [photoError, setPhotoError] = useState<string | null>(null)
+  const [cropSrc, setCropSrc] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
@@ -393,7 +395,7 @@ function ProfileStep({ onDone }: { onDone: (p: Profile) => void }) {
       return setPhotoError('This file is too large. Please use a PNG or JPG under 5MB.')
     }
     setPhotoError(null)
-    setPhoto(URL.createObjectURL(file))
+    setCropSrc(URL.createObjectURL(file))
   }
 
   const submit = () => {
@@ -433,10 +435,28 @@ function ProfileStep({ onDone }: { onDone: (p: Profile) => void }) {
           type="file"
           accept="image/png,image/jpeg"
           hidden
-          onChange={(e) => pick(e.target.files?.[0])}
+          onChange={(e) => {
+            pick(e.target.files?.[0])
+            e.target.value = ''
+          }}
         />
         {photoError && <FieldError>{photoError}</FieldError>}
       </div>
+
+      {cropSrc && (
+        <PhotoCropper
+          src={cropSrc}
+          onCancel={() => setCropSrc(null)}
+          onRetry={() => {
+            setCropSrc(null)
+            fileRef.current?.click()
+          }}
+          onSave={(url) => {
+            setPhoto(url)
+            setCropSrc(null)
+          }}
+        />
+      )}
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div>
