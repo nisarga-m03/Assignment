@@ -3,7 +3,17 @@ import type { ReactNode } from 'react'
 import Icon from './Icon'
 import { useStore } from './store'
 
-export type Route = 'home' | 'bookings' | 'availability'
+export type Route =
+  | 'home'
+  | 'bookings'
+  | 'availability'
+  | 'messages'
+  | 'analytics'
+  | 'brands'
+  | 'dm'
+  | 'posts'
+  | 'wallet'
+  | 'learn'
 
 type NavItem = { label: string; icon: string; route?: Route; badge?: number }
 
@@ -13,23 +23,23 @@ const SECTIONS: { title: string; items: NavItem[] }[] = [
     items: [
       { label: 'Home', icon: 'home', route: 'home' },
       { label: 'Bookings', icon: 'calendar', route: 'bookings' },
-      { label: 'Messages', icon: 'message' },
-      { label: 'Analytics', icon: 'chart' },
+      { label: 'Messages', icon: 'message', route: 'messages' },
+      { label: 'Analytics', icon: 'chart', route: 'analytics' },
     ],
   },
   {
     title: 'MAIN',
     items: [
-      { label: 'Brands & Work', icon: 'handshake', badge: 3 },
-      { label: 'DM Automation', icon: 'bolt' },
-      { label: 'Scheduling Posts', icon: 'doc' },
+      { label: 'Brands & Work', icon: 'handshake', route: 'brands', badge: 3 },
+      { label: 'DM Automation', icon: 'bolt', route: 'dm' },
+      { label: 'Scheduling Posts', icon: 'doc', route: 'posts' },
     ],
   },
   {
     title: 'MORE',
     items: [
-      { label: 'Wallet & Earnings', icon: 'wallet' },
-      { label: 'Learn & Earn', icon: 'book' },
+      { label: 'Wallet & Earnings', icon: 'wallet', route: 'wallet' },
+      { label: 'Learn & Earn', icon: 'book', route: 'learn' },
     ],
   },
 ]

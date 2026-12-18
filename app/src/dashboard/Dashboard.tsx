@@ -7,6 +7,7 @@ import BookingsIntro from './pages/BookingsIntro'
 import Calls from './pages/Calls'
 import Availability, { UnsavedModal } from './pages/Availability'
 import type { AvailabilityHandle } from './pages/Availability'
+import { Analytics, Brands, DmAutomation, Learn, Messages, SchedulingPosts, Wallet } from './pages/More'
 
 export default function Dashboard({
   firstName,
@@ -43,6 +44,13 @@ export default function Dashboard({
           ) : (
             <BookingsIntro onSetup={() => setRoute('availability')} />
           ))}
+        {route === 'messages' && <Messages />}
+        {route === 'analytics' && <Analytics />}
+        {route === 'brands' && <Brands />}
+        {route === 'dm' && <DmAutomation />}
+        {route === 'posts' && <SchedulingPosts />}
+        {route === 'wallet' && <Wallet />}
+        {route === 'learn' && <Learn />}
         {route === 'availability' && (
           <Availability onBack={() => setRoute('bookings')} onHandle={onHandle} onFirstSave={() => setSetupDone(true)} />
         )}

@@ -52,7 +52,7 @@ Shortcut: open `http://localhost:5173/?stage=dashboard` to skip straight to the 
 - "Here's your website" step with theme colour and font previews
 
 ### Bookings dashboard
-- Sidebar shell, Home placeholder, and the first-time **Bookings intro** ("Set up bookings")
+- Sidebar shell with sign-out, a Home overview, and the first-time **Bookings intro** ("Set up bookings")
 - **Calls** page: stats, Brands / Fans tabs, requests that need a response, upcoming calls, next-call card
 - Request **details side panel**
 - **Decline modal** (reason, message with counter, optional booking link, refund note) with an Undo toast
@@ -61,6 +61,9 @@ Shortcut: open `http://localhost:5173/?stage=dashboard` to skip straight to the 
   (use the *Demo* pill at the bottom of the screen to switch states)
 - **Availability & pricing**: weekly hours with inline editing, Copy-to-days popover, unavailable days
   (range picker with a booked-calls warning), booking rules, Pricing tab
+- **Remaining sidebar pages** (mock data, fully interactive): Messages (chat threads), Analytics (range toggle and charts),
+  Brands & Work (accept / decline), DM Automation (keyword rules), Scheduling Posts, Wallet & Earnings (withdraw),
+  and Learn & Earn (course progress)
 - **Unsaved-changes modals** when leaving Availability or switching to Pricing, plus the save / saving / saved states
 
 ## Project structure
@@ -72,7 +75,7 @@ Shortcut: open `http://localhost:5173/?stage=dashboard` to skip straight to the 
 │       ├── auth/           # Landing, AuthFlow (step machine), PhotoCropper, Website
 │       ├── components/     # Shared UI: Button, TextField, PasswordField, Modal, ...
 │       ├── dashboard/
-│       │   ├── pages/      # Home, BookingsIntro, Calls, Availability
+│       │   ├── pages/      # Home, BookingsIntro, Calls, Availability, More (other sidebar pages)
 │       │   ├── Shell.tsx   # Sidebar, toasts, notifications, demo controls
 │       │   ├── store.tsx   # Mock data + actions (React context)
 │       │   └── Dashboard.tsx
