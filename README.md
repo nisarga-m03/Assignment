@@ -88,6 +88,9 @@ Shortcut: open `http://localhost:5173/?stage=dashboard` to skip straight to the 
 
 - **Design fidelity** was the priority: copy, spacing, and states were taken from the Figma frames and their
   green UX notes (see `docs/figma-notes.md`).
+- Motion is added on top of the designs without changing them: button hover and press feedback, focus rings, popup and
+  side-panel transitions, page fades, card hover lifts and scroll reveals on the landing page. It respects
+  `prefers-reduced-motion`.
 - Where the Figma frames disagree, the most complete version was followed. For example, the Brands / Fans
   tabs and the stats row appear in some Bookings frames but not others, so they are included.
 - The **Pricing** tab has no design in Figma, so it is a simple placeholder with price fields.

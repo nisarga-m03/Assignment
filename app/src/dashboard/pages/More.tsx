@@ -198,7 +198,7 @@ export function Analytics() {
           ['Bookings', String(total), '+12%'],
           ['Revenue', rupees(total * 900), '+15%'],
         ].map(([l, v, d]) => (
-          <div key={l} className={`${card} p-4`}>
+          <div key={l} className={`${card} hover-lift p-4`}>
             <p className="text-[11px] text-ink-soft">{l}</p>
             <p className="mt-2 text-[22px] font-semibold text-ink">{v}</p>
             <p className="mt-1 flex items-center gap-1 text-[10px] text-[#22a55a]">
@@ -281,7 +281,7 @@ export function Brands() {
     <Page title="Brands & Work" subtitle="Collaboration requests from brands, and what your AI agent has handled.">
       <div className="space-y-3">
         {brands.map((b) => (
-          <div key={b.id} className={`${card} flex items-center gap-4 p-5`}>
+          <div key={b.id} className={`${card} hover-lift flex items-center gap-4 p-5`}>
             <Avatar name={b.name} size={40} />
             <div className="flex-1">
               <p className="text-[14px] font-semibold text-ink">{b.name}</p>
@@ -343,7 +343,7 @@ export function DmAutomation() {
     <Page title="DM Automation" subtitle="Reply to common DMs automatically when someone sends a keyword.">
       <div className="space-y-3">
         {rules.map((r) => (
-          <div key={r.id} className={`${card} flex items-center gap-4 p-5`}>
+          <div key={r.id} className={`${card} hover-lift flex items-center gap-4 p-5`}>
             <span className="rounded-lg bg-[#f3f0ff] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-[#5b2ff5]">
               {r.keyword}
             </span>
@@ -408,7 +408,7 @@ export function SchedulingPosts() {
         <div className="space-y-3">
           {posts.length === 0 && <p className={`${card} p-10 text-center text-[12px] text-ink-soft`}>Nothing scheduled yet.</p>}
           {posts.map((p) => (
-            <div key={p.id} className={`${card} flex items-start gap-4 p-5`}>
+            <div key={p.id} className={`${card} hover-lift flex items-start gap-4 p-5`}>
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f3f3f5]">
                 <Icon name="calendar" size={16} />
               </span>
@@ -545,7 +545,7 @@ export function Learn() {
         {courses.map((c) => {
           const pct = Math.round((c.done / c.lessons) * 100)
           return (
-            <div key={c.id} className={`${card} p-5`}>
+            <div key={c.id} className={`${card} hover-lift p-5`}>
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f3f0ff] text-[#5b2ff5]">
                 <Icon name="book" size={18} />
               </span>

@@ -3,7 +3,7 @@ import { rupees, useStore } from '../store'
 
 function StatCard({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
-    <div className="rounded-2xl border border-line p-4">
+    <div className="hover-lift rounded-2xl border border-line p-4">
       <p className="text-[11px] text-ink-soft">{label}</p>
       <p className="mt-2 text-[22px] font-semibold text-ink">{value}</p>
       <p className="mt-1 text-[10px] text-ink-soft">{hint}</p>

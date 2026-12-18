@@ -24,3 +24,119 @@ body {
   color: var(--color-ink);
   background: #fafafa;
 }
+
+/* ------------------------------------------------------------------ */
+/* Motion: subtle transitions, hovers and entrance animations.         */
+/* Only motion is added here; colours and layout stay as designed.     */
+/* ------------------------------------------------------------------ */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0.6; transform: translateX(32px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Buttons and links: smooth hover, press-down and a clear keyboard focus ring */
+button,
+a,
+[role="switch"],
+[role="checkbox"] {
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease,
+    filter 0.18s ease,
+    scale 0.12s ease;
+}
+button:not(:disabled):hover,
+a[href]:hover {
+  filter: brightness(0.96);
+}
+button:not(:disabled):active {
+  scale: 0.97;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #5b2ff5;
+  outline-offset: 2px;
+}
+input,
+select,
+textarea {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* Modals: backdrop fades, panel pops in (covers every dialog in the app) */
+div:has(> [role="dialog"]) {
+  animation: fade-in 0.2s ease-out both;
+}
+[role="dialog"] {
+  animation: pop-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Reusable helpers */
+.anim-slide-right { animation: slide-in-right 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.anim-slide-down { animation: slide-down 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.anim-toast { animation: toast-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.page-enter { animation: page-in 0.28s ease-out both; }
+
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+  border-color: #d4d4da;
+}
+
+/* Landing page: sections fade up as they scroll into view */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

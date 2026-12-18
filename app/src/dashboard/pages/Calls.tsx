@@ -20,7 +20,7 @@ function ModeIcon({ mode }: { mode: 'Video' | 'Voice' }) {
 
 function Stat({ label }: { label: string }) {
   return (
-    <div className="rounded-2xl border border-line p-3">
+    <div className="hover-lift rounded-2xl border border-line p-3">
       <div className="rounded-xl bg-[#f3f3f5] px-3 py-2.5">
         <p className="flex items-center gap-1.5 text-[11px] text-ink-soft">
           <Icon name="broadcast" size={12} className="text-[#8a5cf6]" /> {label}
@@ -47,7 +47,7 @@ function RequestCard({
   onAccept: () => void
 }) {
   return (
-    <div className="rounded-2xl border border-line bg-white p-4">
+    <div className="hover-lift rounded-2xl border border-line bg-white p-4">
       <div className="flex items-start justify-between">
         <div className="flex gap-2.5">
           <Avatar name={r.name} size={22} />
@@ -376,7 +376,7 @@ function SidePanel({
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-[420px] flex-col bg-white p-6 shadow-2xl"
+        className="anim-slide-right flex h-full w-[420px] flex-col bg-white p-6 shadow-2xl"
       >
         <div className="flex items-start justify-between">
           <div className="flex gap-3">

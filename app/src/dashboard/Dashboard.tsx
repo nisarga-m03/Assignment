@@ -37,6 +37,7 @@ export default function Dashboard({
   return (
     <StoreProvider>
       <Shell route={route} onNavigate={go} username={username} onSignOut={onSignOut}>
+        <div key={route} className="page-enter">
         {route === 'home' && <Home name={firstName} username={username} onOpenBookings={() => go('bookings')} />}
         {route === 'bookings' &&
           (setupDone ? (
@@ -54,6 +55,7 @@ export default function Dashboard({
         {route === 'availability' && (
           <Availability onBack={() => setRoute('bookings')} onHandle={onHandle} onFirstSave={() => setSetupDone(true)} />
         )}
+        </div>
       </Shell>
       {pending && (
         <UnsavedModal

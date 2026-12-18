@@ -1,4 +1,35 @@
+import { useEffect, useRef } from 'react'
+import type { ReactNode } from 'react'
 import Icon from '../dashboard/Icon'
+
+/** Fades its children up the first time they scroll into view. */
+function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (!('IntersectionObserver' in window)) {
+      el.classList.add('is-visible')
+      return
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add('is-visible')
+          io.disconnect()
+        }
+      },
+      { threshold: 0.15 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  )
+}
 
 const NAV = [
   { label: 'Features', href: '#features' },
@@ -135,24 +166,26 @@ export default function Landing({ onSignIn }: { onSignIn: () => void }) {
             Learn More
           </a>
         </div>
-        <HeroVisual />
+        <div className="page-enter w-full" style={{ animationDelay: '0.15s' }}>
+          <HeroVisual />
+        </div>
       </section>
 
       <section id="features" className="bg-[#fafafa] px-6 py-20">
         <div className="mx-auto max-w-[1100px]">
-          <h2 className="text-center text-[32px] font-bold tracking-tight">Everything you need to take bookings</h2>
+          <Reveal><h2 className="text-center text-[32px] font-bold tracking-tight">Everything you need to take bookings</h2></Reveal>
           <p className="mx-auto mt-3 max-w-[480px] text-center text-[14px] text-ink-soft">
             One simple dashboard for requests, calls, availability and payouts.
           </p>
           <div className="mt-12 grid grid-cols-4 gap-4">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="rounded-2xl border border-line bg-white p-6">
+            {FEATURES.map((f, i) => (
+              <Reveal key={f.title} delay={i * 80}><div className="hover-lift h-full rounded-2xl border border-line bg-white p-6">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f3f0ff] text-[#5b2ff5]">
                   <Icon name={f.icon} size={18} />
                 </span>
                 <h3 className="mt-4 text-[15px] font-semibold">{f.title}</h3>
                 <p className="mt-2 text-[13px] leading-5 text-ink-soft">{f.text}</p>
-              </div>
+              </div></Reveal>
             ))}
           </div>
         </div>
@@ -160,22 +193,25 @@ export default function Landing({ onSignIn }: { onSignIn: () => void }) {
 
       <section id="how" className="px-6 py-20">
         <div className="mx-auto max-w-[1100px]">
-          <h2 className="text-center text-[32px] font-bold tracking-tight">How it works</h2>
+          <Reveal><h2 className="text-center text-[32px] font-bold tracking-tight">How it works</h2></Reveal>
           <div className="mt-12 grid grid-cols-3 gap-8">
-            {STEPS.map((s) => (
-              <div key={s.n}>
+            {STEPS.map((s, i) => (
+              <Reveal key={s.n} delay={i * 100}>
+              <div>
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-[14px] font-semibold text-white">
                   {s.n}
                 </span>
                 <h3 className="mt-4 text-[17px] font-semibold">{s.title}</h3>
                 <p className="mt-2 text-[14px] leading-5 text-ink-soft">{s.text}</p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       <section id="brands" className="px-6 pb-8">
+        <Reveal className="mx-auto max-w-[1100px]">
         <div className="mx-auto grid max-w-[1100px] grid-cols-2 items-center gap-10 rounded-3xl bg-[#17171c] p-12 text-white">
           <div>
             <h2 className="text-[30px] font-bold leading-tight tracking-tight">Brands come to you</h2>
@@ -192,9 +228,11 @@ export default function Landing({ onSignIn }: { onSignIn: () => void }) {
             ))}
           </div>
         </div>
+        </Reveal>
       </section>
 
       <section id="pricing" className="px-6 py-20 text-center">
+        <Reveal>
         <h2 className="text-[32px] font-bold tracking-tight">You set the price</h2>
         <p className="mx-auto mt-3 max-w-[460px] text-[14px] text-ink-soft">
           Start with 15, 30 or 60 minute calls and charge what feels right. Change your prices whenever you want.
@@ -202,6 +240,7 @@ export default function Landing({ onSignIn }: { onSignIn: () => void }) {
         <button onClick={onSignIn} className="mt-8 rounded-xl bg-brand px-6 py-3 text-[14px] font-medium text-white hover:bg-black">
           Join as a Creator
         </button>
+        </Reveal>
       </section>
 
       <footer className="border-t border-line px-8 py-8">

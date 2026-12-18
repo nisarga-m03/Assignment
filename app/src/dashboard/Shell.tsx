@@ -153,7 +153,7 @@ function Toasts() {
         <div
           key={t.id}
           role="status"
-          className="pointer-events-auto flex items-center gap-2 rounded-full bg-[#1f8a4c] py-2 pl-3 pr-4 text-[12px] font-medium text-white shadow-lg"
+          className="anim-toast pointer-events-auto flex items-center gap-2 rounded-full bg-[#1f8a4c] py-2 pl-3 pr-4 text-[12px] font-medium text-white shadow-lg"
         >
           <Icon name="check" size={13} strokeWidth={2.2} />
           {t.text}
@@ -188,7 +188,7 @@ function Notification({ onOpenBookings }: { onOpenBookings: () => void }) {
   const live = phase === 'live'
 
   return (
-    <div className="fixed right-6 top-5 z-[55] w-[300px] rounded-2xl bg-white p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.16)] ring-1 ring-black/5">
+    <div className="anim-slide-down fixed right-6 top-5 z-[55] w-[300px] rounded-2xl bg-white p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.16)] ring-1 ring-black/5">
       <button
         onClick={() => setDismissed(phase)}
         aria-label="Close notification"
