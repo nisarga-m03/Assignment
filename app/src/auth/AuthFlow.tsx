@@ -94,7 +94,7 @@ export default function AuthFlow({
       go(EXISTING_EMAILS.includes(email.trim().toLowerCase()) ? 'password-existing' : 'password-new')
     }
     return (
-      <Modal>
+      <Modal onClose={onClose}>
         <Header />
         <div className="mb-2 flex items-center justify-between text-[14px]">
           <label htmlFor="email" className="font-medium">Email</label>
@@ -119,7 +119,6 @@ export default function AuthFlow({
           Continue with Email
         </Button>
         <SocialButtons />
-        <button onClick={onClose} className="sr-only">Close</button>
       </Modal>
     )
   }
@@ -132,7 +131,7 @@ export default function AuthFlow({
       go('otp')
     }
     return (
-      <Modal>
+      <Modal onClose={onClose}>
         <Header />
         <div className="mb-2 flex items-center justify-between text-[14px]">
           <label htmlFor="phone" className="font-medium">Mobile number</label>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
 
 export function Button({
@@ -90,19 +90,43 @@ export function Modal({
   children,
   width = 480,
   padding = 40,
+  onClose,
 }: {
   children: ReactNode
   width?: number
   padding?: number
+  /** When given, shows a close (X) button and closes on Esc or a click outside. */
+  onClose?: () => void
 }) {
+  useEffect(() => {
+    if (!onClose) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [onClose])
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/40 backdrop-blur-md">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-white/40 backdrop-blur-md"
+      onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}
+    >
       <div
         role="dialog"
         aria-modal="true"
-        className="max-h-[92vh] overflow-auto rounded-3xl bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)] ring-1 ring-black/5"
+        className="relative max-h-[92vh] overflow-auto rounded-3xl bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)] ring-1 ring-black/5"
         style={{ width, padding }}
       >
+        {onClose && (
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-ink-soft hover:bg-zinc-100 hover:text-ink"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        )}
         {children}
       </div>
     </div>
