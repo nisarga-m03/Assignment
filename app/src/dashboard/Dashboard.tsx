@@ -28,7 +28,7 @@ export default function Dashboard({ firstName, username }: { firstName: string; 
   return (
     <StoreProvider>
       <Shell route={route} onNavigate={go} username={username}>
-        {route === 'home' && <Home name={firstName} />}
+        {route === 'home' && <Home name={firstName} username={username} onOpenBookings={() => go('bookings')} />}
         {route === 'bookings' &&
           (setupDone ? (
             <Calls onManage={() => setRoute('availability')} />
