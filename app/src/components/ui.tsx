@@ -66,7 +66,7 @@ export function PasswordField(
 
 export function FieldError({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-2 flex items-center gap-1.5 text-[12px] text-danger">
+    <p className="mt-2 flex items-center gap-1.5 text-[11px] text-danger">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M12 3 2 21h20L12 3Z" />
         <path d="M12 10v5M12 18v.5" />

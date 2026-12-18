@@ -36,10 +36,19 @@ function SocialButtons() {
   return (
     <div className="mt-5 flex flex-col gap-3 border-t border-line pt-5">
       <Button variant="outline" type="button" className="flex items-center justify-center gap-2 text-[14px]">
-        <span className="text-[16px] font-bold text-[#4285f4]">G</span> Sign in with Google
+        <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden>
+          <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/>
+          <path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/>
+          <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/>
+        </svg>
+        Sign in with Google
       </Button>
       <Button variant="outline" type="button" className="flex items-center justify-center gap-2 text-[14px]">
-        <span aria-hidden></span> Sign in with Apple
+        <svg width="16" height="16" viewBox="0 0 384 512" aria-hidden>
+          <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+        </svg>
+        Sign in with Apple
       </Button>
     </div>
   )
@@ -81,10 +90,11 @@ export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => 
         <div className="mb-2 flex items-center justify-between text-[14px]">
           <label htmlFor="email" className="font-medium">Email</label>
           <button onClick={() => go('phone')} className="flex items-center gap-1.5 text-ink-soft hover:text-ink">
-            <span aria-hidden>▯</span> Use Mobile Number
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Use Mobile Number
           </button>
         </div>
         <TextField
+          autoFocus
           id="email"
           placeholder="you@email.com"
           value={email}
@@ -118,10 +128,11 @@ export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => 
         <div className="mb-2 flex items-center justify-between text-[14px]">
           <label htmlFor="phone" className="font-medium">Mobile number</label>
           <button onClick={() => go('start')} className="flex items-center gap-1.5 text-ink-soft hover:text-ink">
-            <span aria-hidden>✉</span> Use Email
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Use Email
           </button>
         </div>
         <TextField
+          autoFocus
           id="phone"
           inputMode="tel"
           placeholder="+91 00000 00000"
@@ -144,7 +155,7 @@ export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => 
   // ---- password: existing account ----
   if (step === 'password-existing') {
     const submit = () => {
-      if (password !== MOCK_PASSWORD) return setError('Incorrect password. Please try again.')
+      if (password !== MOCK_PASSWORD) return setError('Incorrect password. Try again or reset it.')
       go('profile')
     }
     return (
@@ -154,6 +165,7 @@ export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => 
         <h2 className="mt-5 text-[16px] font-semibold">Enter your password</h2>
         <p className="mt-1 text-[13px] text-ink-soft">Welcome back! Enter your password to continue.</p>
         <PasswordField
+          autoFocus
           className="mt-4"
           placeholder="Enter your password"
           value={password}
@@ -183,7 +195,7 @@ export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => 
   if (step === 'password-new') {
     const strong = password.length >= 8 && /[a-z]/i.test(password) && /\d/.test(password) && /[^a-z0-9]/i.test(password)
     const submit = () => {
-      if (!strong) return setError('Password is too weak. Use 8+ characters with letters, numbers & symbols.')
+      if (!strong) return setError('Password must be 8+ characters and include a letter, a number, and a symbol')
       go('otp')
     }
     return (
@@ -193,6 +205,7 @@ export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => 
         <h2 className="mt-5 text-[16px] font-semibold">Create a password</h2>
         <p className="mt-1 text-[13px] text-ink-soft">You&apos;re creating a new Creators.app account.</p>
         <PasswordField
+          autoFocus
           className="mt-4"
           placeholder="Create a password"
           value={password}
@@ -208,7 +221,7 @@ export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => 
         ) : (
           <p className="mt-2 text-[12px] text-ink-soft">Use 8+ characters with a mix of letters, numbers &amp; symbols.</p>
         )}
-        <Button className="mt-4" disabled={!password} onClick={submit}>
+        <Button className="mt-4" disabled={!password || !!error} onClick={submit}>
           Create Account
         </Button>
       </Modal>
@@ -220,14 +233,10 @@ export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => 
     return (
       <Modal>
         <BackButton onClick={() => go('password-existing')} />
-        <h2 className="text-[16px] font-semibold">Reset your password</h2>
-        <p className="mt-1 text-[13px] text-ink-soft">
-          We&apos;ll send a reset link to the email below.
-        </p>
-        <div className="mt-4">
-          <EmailChip email={email} onEdit={() => go('start')} />
-        </div>
-        <Button className="mt-4" onClick={() => go('recovery-sent')}>
+        <EmailChip email={email} onEdit={() => go('start')} />
+        <h2 className="mt-5 text-[16px] font-semibold">Reset your password</h2>
+        <p className="mt-1 text-[13px] text-ink-soft">We&apos;ll send a reset link to the email above.</p>
+        <Button className="mt-5" onClick={() => go('recovery-sent')}>
           Send Reset Link
         </Button>
       </Modal>
@@ -238,19 +247,18 @@ export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => 
     return (
       <Modal>
         <BackButton onClick={() => go('recovery')} />
-        <h2 className="text-[16px] font-semibold">Check your inbox</h2>
-        <p className="mt-1 text-[13px] text-ink-soft">
-          We sent a password reset link to <span className="font-medium text-ink">{email}</span>.
-        </p>
-        <p className="mt-5 text-center text-[12px] text-ink-soft">
+        <EmailChip email={email} onEdit={() => go('start')} />
+        <h2 className="mt-5 text-[16px] font-semibold">Check your inbox</h2>
+        <p className="mt-1 text-[13px] text-ink-soft">We&apos;ve sent a password reset link to {email}.</p>
+        <Button className="mt-5" onClick={() => go('password-existing')}>
+          Back to Log In
+        </Button>
+        <p className="mt-4 text-[12px] text-ink-soft">
           Didn&apos;t get it?{' '}
-          <button onClick={() => go('recovery')} className="font-semibold text-ink">
+          <button onClick={() => go('recovery')} className="font-medium text-ink">
             Resend link
           </button>
         </p>
-        <Button className="mt-4" onClick={() => go('password-existing')}>
-          Back to log in
-        </Button>
       </Modal>
     )
   }
@@ -283,11 +291,16 @@ function OtpStep({ target, onBack, onVerified }: { target: string; onBack: () =>
   }, [seconds])
 
   const set = (i: number, v: string) => {
-    const next = [...digits]
-    next[i] = v.replace(/\D/g, '').slice(-1)
-    setDigits(next)
+    const chars = v.replace(/\D/g, '')
     setError(null)
-    if (next[i] && i < 5) refs.current[i + 1]?.focus()
+    if (chars.length > 1) {
+      // autofill / fast typing: spread across the boxes starting at this one
+      setDigits((prev) => prev.map((d, idx) => (idx >= i && chars[idx - i] ? chars[idx - i] : d)))
+      refs.current[Math.min(i + chars.length, 5)]?.focus()
+      return
+    }
+    setDigits((prev) => prev.map((d, idx) => (idx === i ? chars : d)))
+    if (chars && i < 5) refs.current[i + 1]?.focus()
   }
   const onKey = (i: number, e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Backspace' && !digits[i] && i > 0) refs.current[i - 1]?.focus()
@@ -301,7 +314,7 @@ function OtpStep({ target, onBack, onVerified }: { target: string; onBack: () =>
   }
   const code = digits.join('')
   const verify = () => {
-    if (code !== MOCK_OTP) return setError('Incorrect code. Please try again.')
+    if (code !== MOCK_OTP) return setError('That code didn\'t match. Try again.')
     onVerified()
   }
 
@@ -318,12 +331,17 @@ function OtpStep({ target, onBack, onVerified }: { target: string; onBack: () =>
               refs.current[i] = el
             }}
             value={d}
+            autoFocus={i === 0}
+            maxLength={6}
             inputMode="numeric"
             aria-label={`Digit ${i + 1}`}
             onChange={(e: ChangeEvent<HTMLInputElement>) => set(i, e.target.value)}
-            onKeyDown={(e) => onKey(i, e)}
+            onKeyDown={(e) => {
+              onKey(i, e)
+              if (e.key === 'Enter' && code.length === 6) verify()
+            }}
             className={`h-12 w-12 rounded-[10px] border bg-white text-center text-[18px] outline-none focus:border-ink ${
-              error ? 'border-danger' : 'border-line'
+              error ? 'border-danger text-danger' : 'border-line'
             }`}
           />
         ))}
@@ -363,8 +381,9 @@ function ProfileStep({ onDone }: { onDone: (p: Profile) => void }) {
     : !/^[a-z0-9_.]{3,20}$/.test(clean)
       ? 'Use 3–20 letters, numbers, dots or underscores.'
       : taken
-        ? 'This username is taken. Try another.'
+        ? 'This username is already taken.'
         : null
+  const suggestions = [`${clean}.${lastName.trim().toLowerCase() || 'official'}`, `${clean}_${(lastName.trim()[0] ?? 'x').toLowerCase()}`, `its${clean}`]
   const filled = firstName.trim() && lastName.trim() && clean
 
   const pick = (file?: File) => {
@@ -422,7 +441,7 @@ function ProfileStep({ onDone }: { onDone: (p: Profile) => void }) {
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div>
           <label className="mb-1.5 block text-[12px] text-ink-soft">First Name</label>
-          <TextField placeholder="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+          <TextField autoFocus placeholder="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
         </div>
         <div>
           <label className="mb-1.5 block text-[12px] text-ink-soft">Last Name</label>
@@ -436,8 +455,27 @@ function ProfileStep({ onDone }: { onDone: (p: Profile) => void }) {
           value={username}
           invalid={submitted && !!usernameErr}
           onChange={(e) => setUsername(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && filled && submit()}
         />
         {submitted && usernameErr && <FieldError>{usernameErr}</FieldError>}
+        {submitted && taken && (
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-ink-soft">
+            Try:
+            {suggestions.map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => {
+                  setUsername(s)
+                  setSubmitted(false)
+                }}
+                className="rounded-full bg-zinc-100 px-2.5 py-1 text-ink hover:bg-zinc-200"
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
         <p className="mt-3 text-center text-[11px] text-ink-soft">creators.app/{clean || 'username'}</p>
       </div>
       <Button className="mt-4" disabled={!filled} onClick={submit}>
