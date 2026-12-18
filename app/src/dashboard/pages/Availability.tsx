@@ -413,12 +413,12 @@ function UnavailableModal({
   const conflicts = BOOKED.filter((b) => from !== null && b.day >= lo && b.day <= hi)
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-6" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-auto bg-black/35 p-6 pt-[6vh]" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[94vh] w-[430px] overflow-auto rounded-2xl bg-white p-6 shadow-2xl"
+        className="w-[430px] rounded-2xl bg-white p-6 shadow-2xl"
       >
         <div className="flex items-start justify-between">
           <div>
