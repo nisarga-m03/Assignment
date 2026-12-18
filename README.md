@@ -42,7 +42,7 @@ Shortcut: open `http://localhost:5173/?stage=dashboard` to skip straight to the 
 ## What's built
 
 ### Login flow
-- Landing page → email entry (also phone, Google, Apple options)
+- Marketing landing page → email entry (also phone, Google, Apple options)
 - Existing user: password step with the "Incorrect password" error and recovery
 - New user: create-password step with live validation
 - Password recovery: reset-link request and "Check your inbox" confirmation
