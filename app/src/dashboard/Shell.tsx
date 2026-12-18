@@ -55,7 +55,7 @@ function Sidebar({
       <p className="mt-6 px-1 text-[10px] font-medium tracking-wider text-ink-soft">YOUR WEBSITE</p>
       <button className="mt-2 flex h-[50px] items-center gap-2.5 rounded-xl border border-[#e6e6ec] bg-white px-3 text-left">
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-[10px] font-medium text-white">
-          AK
+          NM
         </span>
         <span className="flex-1 truncate text-[12px] text-ink">creators.app/{username}</span>
         <Icon name="chevron" size={14} className="text-ink-soft" />
@@ -93,11 +93,11 @@ function Sidebar({
 
       <div className="flex items-center gap-2.5 rounded-xl border border-[#e6e6ec] bg-white p-2.5">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-[10px] font-medium text-white">
-          KD
+          NM
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[12px] font-medium text-ink">Karina Dang</p>
-          <p className="truncate text-[10px] text-ink-soft">karinadang.design@gmail.com</p>
+          <p className="truncate text-[12px] font-medium text-ink">Nisarga M</p>
+          <p className="truncate text-[10px] text-ink-soft">nisarga@example.com</p>
         </div>
         <div className="flex flex-col text-ink-soft">
           <Icon name="chevronUp" size={12} />

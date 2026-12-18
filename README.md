@@ -30,11 +30,11 @@ Everything is mocked. Use these values:
 
 | What                       | Value                                                        |
 | -------------------------- | ------------------------------------------------------------ |
-| Existing account email     | `aanya@example.com` (asks for a password)                    |
-| Password for that account  | `Aanya@1234`                                                 |
+| Existing account email     | `nisarga@example.com` (asks for a password)                    |
+| Password for that account  | `Nisarga@1234`                                                 |
 | Any other email            | Treated as a new account (create password, OTP, profile)     |
 | OTP code                   | `123456`                                                     |
-| Usernames already taken    | `aanya`, `admin`, `creator` (shows the "Try:" suggestions)   |
+| Usernames already taken    | `nisarga`, `admin`, `creator` (shows the "Try:" suggestions)   |
 | Photo upload               | PNG or JPG under 5 MB, then crop. Other files show an error  |
 
 Shortcut: open `http://localhost:5173/?stage=dashboard` to skip straight to the dashboard.

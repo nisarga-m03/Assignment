@@ -799,11 +799,11 @@ export default function Availability({
         <Icon name="globe" size={13} className="text-ink-soft" />
         <div className="leading-3">
           <p className="text-[8px] text-ink-soft">Your booking page</p>
-          <p className="text-[10px] font-semibold text-ink">creator.link/aisha</p>
+          <p className="text-[10px] font-semibold text-ink">creator.link/nisarga</p>
         </div>
         <button
           onClick={() => {
-            navigator.clipboard?.writeText('creator.link/aisha').catch(() => {})
+            navigator.clipboard?.writeText('creator.link/nisarga').catch(() => {})
             pushToast('Booking link copied')
           }}
           className="h-8 rounded-full border border-line px-3 text-[10px] font-medium"

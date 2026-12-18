@@ -19,7 +19,7 @@ export default function App() {
   }
 
   if (stage === 'dashboard') {
-    return <Dashboard firstName={profile?.firstName ?? 'Aanya'} username={profile?.username ?? 'aanya'} />
+    return <Dashboard firstName={profile?.firstName ?? 'Nisarga'} username={profile?.username ?? 'nisarga'} />
   }
 
   return (

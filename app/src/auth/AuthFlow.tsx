@@ -16,10 +16,10 @@ type Step =
   | 'profile'
 
 // Mock "backend": accounts that already exist, and usernames that are taken.
-const EXISTING_EMAILS = ['aanya@example.com']
-const MOCK_PASSWORD = 'Aanya@1234'
+const EXISTING_EMAILS = ['nisarga@example.com']
+const MOCK_PASSWORD = 'Nisarga@1234'
 const MOCK_OTP = '123456'
-const TAKEN_USERNAMES = ['aanya', 'admin', 'creator']
+const TAKEN_USERNAMES = ['nisarga', 'admin', 'creator']
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
