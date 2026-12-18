@@ -66,7 +66,15 @@ function EmailChip({ email, onEdit }: { email: string; onEdit: () => void }) {
   )
 }
 
-export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => void; onClose: () => void }) {
+export const EXISTING_PROFILE: Profile = { firstName: 'Nisarga', lastName: 'M', username: 'nisarga', photo: null }
+
+export default function AuthFlow({
+  onDone,
+  onClose,
+}: {
+  onDone: (p: Profile, returning?: boolean) => void
+  onClose: () => void
+}) {
   const [step, setStep] = useState<Step>('start')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
@@ -157,7 +165,7 @@ export default function AuthFlow({ onDone, onClose }: { onDone: (p: Profile) => 
   if (step === 'password-existing') {
     const submit = () => {
       if (password !== MOCK_PASSWORD) return setError('Incorrect password. Try again or reset it.')
-      go('profile')
+      onDone(EXISTING_PROFILE, true)
     }
     return (
       <Modal>

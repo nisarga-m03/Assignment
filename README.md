@@ -91,7 +91,7 @@ Shortcut: open `http://localhost:5173/?stage=dashboard` to skip straight to the 
 - Where the Figma frames disagree, the most complete version was followed. For example, the Brands / Fans
   tabs and the stats row appear in some Bookings frames but not others, so they are included.
 - The **Pricing** tab has no design in Figma, so it is a simple placeholder with price fields.
-- State lives in React state and context only. Nothing is persisted, and refreshing resets the flow.
+- Your sign-in is remembered in the browser (localStorage) until you click Sign out. Dashboard data (requests, availability, messages) is in-memory only and resets on refresh.
 
 ## License
 

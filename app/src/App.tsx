@@ -7,12 +7,32 @@ import Dashboard from './dashboard/Dashboard'
 
 type Stage = 'landing' | 'website' | 'dashboard'
 
+const SESSION_KEY = 'creators.session'
+
+function loadSession(): Profile | null {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY)
+    return raw ? (JSON.parse(raw) as Profile) : null
+  } catch {
+    return null
+  }
+}
+
+function saveSession(p: Profile | null) {
+  try {
+    if (p) localStorage.setItem(SESSION_KEY, JSON.stringify(p))
+    else localStorage.removeItem(SESSION_KEY)
+  } catch {
+    /* storage unavailable: stay signed in for this tab only */
+  }
+}
+
 export default function App() {
+  const [profile, setProfile] = useState<Profile | null>(loadSession)
   const [stage, setStage] = useState<Stage>(() =>
-    new URLSearchParams(window.location.search).get('stage') === 'dashboard' ? 'dashboard' : 'landing',
+    profile || new URLSearchParams(window.location.search).get('stage') === 'dashboard' ? 'dashboard' : 'landing',
   )
   const [showAuth, setShowAuth] = useState(false)
-  const [profile, setProfile] = useState<Profile | null>(null)
 
   if (stage === 'website' && profile) {
     return <Website profile={profile} onDone={() => setStage('dashboard')} />
@@ -24,6 +44,7 @@ export default function App() {
         firstName={profile?.firstName ?? 'Nisarga'}
         username={profile?.username ?? 'nisarga'}
         onSignOut={() => {
+          saveSession(null)
           setProfile(null)
           setStage('landing')
           window.history.replaceState(null, '', window.location.pathname)
@@ -37,10 +58,11 @@ export default function App() {
       <Landing onSignIn={() => setShowAuth(true)} />
       {showAuth && (
         <AuthFlow
-          onDone={(p) => {
+          onDone={(p, returning) => {
+            saveSession(p)
             setProfile(p)
             setShowAuth(false)
-            setStage('website')
+            setStage(returning ? 'dashboard' : 'website')
           }}
           onClose={() => setShowAuth(false)}
         />
