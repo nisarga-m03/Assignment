@@ -3,11 +3,14 @@ import Landing from './auth/Landing'
 import AuthFlow from './auth/AuthFlow'
 import type { Profile } from './auth/AuthFlow'
 import Website from './auth/Website'
+import Dashboard from './dashboard/Dashboard'
 
 type Stage = 'landing' | 'website' | 'dashboard'
 
 export default function App() {
-  const [stage, setStage] = useState<Stage>('landing')
+  const [stage, setStage] = useState<Stage>(() =>
+    new URLSearchParams(window.location.search).get('stage') === 'dashboard' ? 'dashboard' : 'landing',
+  )
   const [showAuth, setShowAuth] = useState(false)
   const [profile, setProfile] = useState<Profile | null>(null)
 
@@ -16,11 +19,7 @@ export default function App() {
   }
 
   if (stage === 'dashboard') {
-    return (
-      <div className="flex min-h-screen items-center justify-center text-ink-soft">
-        Dashboard / Bookings (coming next)
-      </div>
-    )
+    return <Dashboard firstName={profile?.firstName ?? 'Aanya'} username={profile?.username ?? 'aanya'} />
   }
 
   return (

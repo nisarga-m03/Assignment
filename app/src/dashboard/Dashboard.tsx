@@ -1,0 +1,61 @@
+import { useCallback, useRef, useState } from 'react'
+import Shell from './Shell'
+import type { Route } from './Shell'
+import { StoreProvider } from './store'
+import Home from './pages/Home'
+import BookingsIntro from './pages/BookingsIntro'
+import Calls from './pages/Calls'
+import Availability, { UnsavedModal } from './pages/Availability'
+import type { AvailabilityHandle } from './pages/Availability'
+
+export default function Dashboard({ firstName, username }: { firstName: string; username: string }) {
+  const [route, setRoute] = useState<Route>('home')
+  const [setupDone, setSetupDone] = useState(false)
+  const [pending, setPending] = useState<Route | null>(null)
+  const avail = useRef<AvailabilityHandle>({ dirty: false, save: () => {}, discard: () => {} })
+  const onHandle = useCallback((h: AvailabilityHandle) => {
+    avail.current = h
+  }, [])
+
+  const go = (r: Route) => {
+    if (route === 'availability' && r !== 'availability' && avail.current.dirty) {
+      setPending(r)
+      return
+    }
+    setRoute(r)
+  }
+
+  return (
+    <StoreProvider>
+      <Shell route={route} onNavigate={go} username={username}>
+        {route === 'home' && <Home name={firstName} />}
+        {route === 'bookings' &&
+          (setupDone ? (
+            <Calls onManage={() => setRoute('availability')} />
+          ) : (
+            <BookingsIntro onSetup={() => setRoute('availability')} />
+          ))}
+        {route === 'availability' && (
+          <Availability onBack={() => setRoute('bookings')} onHandle={onHandle} onFirstSave={() => setSetupDone(true)} />
+        )}
+      </Shell>
+      {pending && (
+        <UnsavedModal
+          variant="leave"
+          onStay={() => setPending(null)}
+          onDiscard={() => {
+            avail.current.discard()
+            setRoute(pending)
+            setPending(null)
+          }}
+          onSave={() => {
+            avail.current.save()
+            const next = pending
+            setPending(null)
+            setTimeout(() => setRoute(next), 950)
+          }}
+        />
+      )}
+    </StoreProvider>
+  )
+}
