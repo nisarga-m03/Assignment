@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import Icon from './Icon'
 import { useStore } from './store'
@@ -38,12 +38,22 @@ function Sidebar({
   route,
   onNavigate,
   username,
+  onSignOut,
 }: {
   route: Route
   onNavigate: (r: Route) => void
   username: string
+  onSignOut: () => void
 }) {
   const { pushToast } = useStore()
+  const [menu, setMenu] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!menu) return
+    const close = (e: MouseEvent) => !menuRef.current?.contains(e.target as Node) && setMenu(false)
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [menu])
   const activeRoute: Route = route === 'availability' ? 'bookings' : route
   return (
     <aside className="sticky top-0 flex h-screen w-[260px] shrink-0 flex-col border-r border-[#e6e6ec] bg-[#f7f7fa] px-4 pb-4 pt-5">
@@ -91,18 +101,35 @@ function Sidebar({
         ))}
       </nav>
 
-      <div className="flex items-center gap-2.5 rounded-xl border border-[#e6e6ec] bg-white p-2.5">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-[10px] font-medium text-white">
-          NM
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[12px] font-medium text-ink">Nisarga M</p>
-          <p className="truncate text-[10px] text-ink-soft">nisarga@example.com</p>
-        </div>
-        <div className="flex flex-col text-ink-soft">
-          <Icon name="chevronUp" size={12} />
-          <Icon name="chevronDown" size={12} />
-        </div>
+      <div className="relative" ref={menuRef}>
+        {menu && (
+          <div className="absolute bottom-[62px] left-0 right-0 rounded-xl bg-white p-1.5 shadow-xl ring-1 ring-black/5">
+            <button
+              onClick={onSignOut}
+              className="flex h-9 w-full items-center gap-2 rounded-lg px-3 text-[12px] font-medium text-[#d92d3a] hover:bg-[#fdeaea]"
+            >
+              <Icon name="arrowLeft" size={13} /> Sign out
+            </button>
+          </div>
+        )}
+        <button
+          onClick={() => setMenu((m) => !m)}
+          aria-haspopup="menu"
+          aria-expanded={menu}
+          className="flex w-full items-center gap-2.5 rounded-xl border border-[#e6e6ec] bg-white p-2.5 text-left"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-[10px] font-medium text-white">
+            NM
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[12px] font-medium text-ink">Nisarga M</p>
+            <p className="truncate text-[10px] text-ink-soft">nisarga@example.com</p>
+          </div>
+          <div className="flex flex-col text-ink-soft">
+            <Icon name="chevronUp" size={12} />
+            <Icon name="chevronDown" size={12} />
+          </div>
+        </button>
       </div>
     </aside>
   )
@@ -247,16 +274,18 @@ export default function Shell({
   route,
   onNavigate,
   username,
+  onSignOut,
   children,
 }: {
   route: Route
   onNavigate: (r: Route) => void
   username: string
+  onSignOut: () => void
   children: ReactNode
 }) {
   return (
     <div className="flex min-h-screen bg-white">
-      <Sidebar route={route} onNavigate={onNavigate} username={username} />
+      <Sidebar route={route} onNavigate={onNavigate} username={username} onSignOut={onSignOut} />
       <main className="min-w-0 flex-1">{children}</main>
       <Toasts />
       <Notification onOpenBookings={() => onNavigate('bookings')} />

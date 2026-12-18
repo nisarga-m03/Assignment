@@ -19,7 +19,17 @@ export default function App() {
   }
 
   if (stage === 'dashboard') {
-    return <Dashboard firstName={profile?.firstName ?? 'Nisarga'} username={profile?.username ?? 'nisarga'} />
+    return (
+      <Dashboard
+        firstName={profile?.firstName ?? 'Nisarga'}
+        username={profile?.username ?? 'nisarga'}
+        onSignOut={() => {
+          setProfile(null)
+          setStage('landing')
+          window.history.replaceState(null, '', window.location.pathname)
+        }}
+      />
+    )
   }
 
   return (

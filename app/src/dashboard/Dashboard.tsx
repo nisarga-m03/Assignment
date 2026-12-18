@@ -8,7 +8,15 @@ import Calls from './pages/Calls'
 import Availability, { UnsavedModal } from './pages/Availability'
 import type { AvailabilityHandle } from './pages/Availability'
 
-export default function Dashboard({ firstName, username }: { firstName: string; username: string }) {
+export default function Dashboard({
+  firstName,
+  username,
+  onSignOut,
+}: {
+  firstName: string
+  username: string
+  onSignOut: () => void
+}) {
   const [route, setRoute] = useState<Route>('home')
   const [setupDone, setSetupDone] = useState(false)
   const [pending, setPending] = useState<Route | null>(null)
@@ -27,7 +35,7 @@ export default function Dashboard({ firstName, username }: { firstName: string; 
 
   return (
     <StoreProvider>
-      <Shell route={route} onNavigate={go} username={username}>
+      <Shell route={route} onNavigate={go} username={username} onSignOut={onSignOut}>
         {route === 'home' && <Home name={firstName} username={username} onOpenBookings={() => go('bookings')} />}
         {route === 'bookings' &&
           (setupDone ? (
