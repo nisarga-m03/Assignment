@@ -43,6 +43,7 @@ function Sidebar({
   onNavigate: (r: Route) => void
   username: string
 }) {
+  const { pushToast } = useStore()
   const activeRoute: Route = route === 'availability' ? 'bookings' : route
   return (
     <aside className="sticky top-0 flex h-screen w-[260px] shrink-0 flex-col border-r border-[#e6e6ec] bg-[#f7f7fa] px-4 pb-4 pt-5">
@@ -69,7 +70,7 @@ function Sidebar({
               return (
                 <button
                   key={it.label}
-                  onClick={() => it.route && onNavigate(it.route)}
+                  onClick={() => (it.route ? onNavigate(it.route) : pushToast(`${it.label} isn't part of this demo`))}
                   className={`mb-0.5 flex h-10 w-full items-center gap-2.5 rounded-lg px-3 text-[13px] ${
                     active
                       ? 'border border-[#e6e6ec] bg-white font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.04)]'

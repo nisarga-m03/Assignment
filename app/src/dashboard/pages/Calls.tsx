@@ -95,7 +95,19 @@ function RequestCard({
   )
 }
 
-function UpcomingRow({ u, first, phase }: { u: Upcoming; first: boolean; phase: 'idle' | 'window' | 'live' }) {
+function UpcomingRow({
+  u,
+  first,
+  phase,
+  onJoin,
+  onDetails,
+}: {
+  u: Upcoming
+  first: boolean
+  phase: 'idle' | 'window' | 'live'
+  onJoin: () => void
+  onDetails: () => void
+}) {
   const { cancelAll } = useStore()
   const [menu, setMenu] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -136,7 +148,10 @@ function UpcomingRow({ u, first, phase }: { u: Upcoming; first: boolean; phase: 
           <span className="rounded-full bg-[#e6f6ec] px-2 py-0.5 text-[10px] text-[#1f8a4c]">
             <span className="mr-1">◔</span>Starts in 6 min
           </span>
-          <button className="flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-[11px] font-medium text-white">
+          <button
+            onClick={onJoin}
+            className="flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-[11px] font-medium text-white"
+          >
             <Icon name="video" size={12} /> Join
           </button>
         </>
@@ -146,13 +161,18 @@ function UpcomingRow({ u, first, phase }: { u: Upcoming; first: boolean; phase: 
           <span className="flex items-center gap-1 rounded-full bg-[#fdeaea] px-2 py-0.5 text-[10px] font-medium text-[#d92d3a]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#d92d3a]" /> Live
           </span>
-          <button className="flex h-8 items-center gap-1.5 rounded-lg bg-[#e04a4a] px-3 text-[11px] font-medium text-white">
+          <button
+            onClick={onJoin}
+            className="flex h-8 items-center gap-1.5 rounded-lg bg-[#e04a4a] px-3 text-[11px] font-medium text-white"
+          >
             <Icon name="video" size={12} /> Join now
           </button>
         </>
       )}
       {!isNext && (
-        <button className="h-8 rounded-lg border border-line px-3 text-[11px] font-medium">Details</button>
+        <button onClick={onDetails} className="h-8 rounded-lg border border-line px-3 text-[11px] font-medium">
+          Details
+        </button>
       )}
 
       <div className="relative" ref={ref}>
@@ -181,7 +201,7 @@ function UpcomingRow({ u, first, phase }: { u: Upcoming; first: boolean; phase: 
   )
 }
 
-function NextCall({ phase }: { phase: 'idle' | 'window' | 'live' }) {
+function NextCall({ phase, onJoin }: { phase: 'idle' | 'window' | 'live'; onJoin: () => void }) {
   return (
     <div className="rounded-2xl bg-[#17171c] p-4 text-white">
       <div className="flex items-center justify-between text-[10px]">
@@ -203,10 +223,14 @@ function NextCall({ phase }: { phase: 'idle' | 'window' | 'live' }) {
         </div>
       )}
       {phase === 'window' && (
-        <button className="mt-3 h-9 w-full rounded-lg bg-white text-[12px] font-semibold text-ink">Join call</button>
+        <button onClick={onJoin} className="mt-3 h-9 w-full rounded-lg bg-white text-[12px] font-semibold text-ink">
+          Join call
+        </button>
       )}
       {phase === 'live' && (
-        <button className="mt-3 h-9 w-full rounded-lg bg-[#e04a4a] text-[12px] font-semibold text-white">Join now</button>
+        <button onClick={onJoin} className="mt-3 h-9 w-full rounded-lg bg-[#e04a4a] text-[12px] font-semibold text-white">
+          Join now
+        </button>
       )}
       <p className="mt-2.5 text-[9px] text-white/45">
         {phase === 'idle'
@@ -410,11 +434,134 @@ function SidePanel({
   )
 }
 
+function Overlay({ children, onClose, label }: { children: React.ReactNode; onClose: () => void; label: string }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-6" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+        onClick={(e) => e.stopPropagation()}
+        className="w-[400px] rounded-2xl bg-white p-6 shadow-2xl"
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
+
+function LobbyModal({ u, onClose, onJoin }: { u: Upcoming; onClose: () => void; onJoin: () => void }) {
+  const [cam, setCam] = useState(true)
+  const [mic, setMic] = useState(true)
+  const toggle = (on: boolean, set: (v: boolean) => void, label: string) => (
+    <button
+      onClick={() => set(!on)}
+      aria-pressed={on}
+      className={`flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border text-[11px] font-medium ${
+        on ? 'border-brand bg-brand text-white' : 'border-line bg-white text-ink'
+      }`}
+    >
+      {label} {on ? 'on' : 'off'}
+    </button>
+  )
+  return (
+    <Overlay onClose={onClose} label="Call lobby">
+      <h2 className="text-[17px] font-semibold text-ink">Call lobby</h2>
+      <p className="mt-1 text-[11px] text-ink-soft">
+        {u.name} · {u.mode} · {u.mins} min · {u.time}
+      </p>
+      <div className="mt-4 flex h-[150px] items-center justify-center rounded-xl bg-[#17171c] text-[11px] text-white/60">
+        {cam ? 'Camera preview' : 'Camera is off'}
+      </div>
+      <div className="mt-3 flex gap-2">
+        {toggle(cam, setCam, 'Camera')}
+        {toggle(mic, setMic, 'Mic')}
+      </div>
+      <div className="mt-5 flex justify-end gap-2">
+        <button onClick={onClose} className="h-9 rounded-lg border border-line px-4 text-[12px] font-medium">
+          Cancel
+        </button>
+        <button onClick={onJoin} className="h-9 rounded-lg bg-brand px-4 text-[12px] font-medium text-white">
+          Join call
+        </button>
+      </div>
+    </Overlay>
+  )
+}
+
+function UpcomingDetailsModal({ u, onClose }: { u: Upcoming; onClose: () => void }) {
+  const rows: [string, string][] = [
+    ['Call', `${u.mode} call · ${u.mins} min`],
+    ['When', `${u.dow === 'TODAY' ? 'Today' : u.dow} ${u.day} · ${u.time}`],
+    ['Payment', `${rupees(u.price)} paid`],
+  ]
+  return (
+    <Overlay onClose={onClose} label="Call details">
+      <div className="flex items-center gap-3">
+        <Avatar name={u.name} size={32} />
+        <div>
+          <h2 className="text-[15px] font-semibold text-ink">{u.name}</h2>
+          <p className="text-[11px] text-ink-soft">Confirmed call</p>
+        </div>
+      </div>
+      <div className="mt-4 divide-y divide-line rounded-xl border border-line">
+        {rows.map(([k, v]) => (
+          <div key={k} className="flex justify-between px-3 py-2.5 text-[12px]">
+            <span className="text-ink-soft">{k}</span>
+            <span className="font-medium text-ink">{v}</span>
+          </div>
+        ))}
+      </div>
+      <button onClick={onClose} className="mt-5 h-9 w-full rounded-lg bg-brand text-[12px] font-medium text-white">
+        Close
+      </button>
+    </Overlay>
+  )
+}
+
+const PAST = [
+  { name: 'Neha Verma', when: 'Mon, Oct 5 · 6:00 PM', meta: 'Video · 30 min', price: 1500, status: 'Completed' },
+  { name: 'Arjun Nair', when: 'Sun, Oct 4 · 11:00 AM', meta: 'Voice · 15 min', price: 800, status: 'Completed' },
+  { name: 'Isha Kapoor', when: 'Fri, Oct 2 · 3:00 PM', meta: 'Video · 30 min', price: 1500, status: 'Cancelled · refunded' },
+]
+
+function PastCallsModal({ onClose }: { onClose: () => void }) {
+  return (
+    <Overlay onClose={onClose} label="Past calls">
+      <h2 className="text-[17px] font-semibold text-ink">Past calls</h2>
+      <p className="mt-1 text-[11px] text-ink-soft">Your booking history.</p>
+      <div className="mt-4 divide-y divide-line rounded-xl border border-line">
+        {PAST.map((c) => (
+          <div key={c.name} className="flex items-center gap-3 px-3 py-3">
+            <Avatar name={c.name} size={24} />
+            <div className="flex-1">
+              <p className="text-[12px] font-semibold text-ink">{c.name}</p>
+              <p className="text-[10px] text-ink-soft">
+                {c.when} · {c.meta}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="text-[12px] font-semibold text-ink">{rupees(c.price)}</p>
+              <p className="text-[9px] text-ink-soft">{c.status}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <button onClick={onClose} className="mt-5 h-9 w-full rounded-lg bg-brand text-[12px] font-medium text-white">
+        Close
+      </button>
+    </Overlay>
+  )
+}
+
 export default function Calls({ onManage }: { onManage: () => void }) {
   const { requests, upcoming, phase, accept, decline, restore, pushToast } = useStore()
   const [tab, setTab] = useState<'Brands' | 'Fans'>('Fans')
   const [details, setDetails] = useState<string | null>(null)
   const [declining, setDeclining] = useState<string | null>(null)
+  const [lobby, setLobby] = useState(false)
+  const [upDetails, setUpDetails] = useState<Upcoming | null>(null)
+  const [past, setPast] = useState(false)
 
   const detailsReq = requests.find((r) => r.id === details)
   const decliningReq = requests.find((r) => r.id === declining)
@@ -472,7 +619,7 @@ export default function Calls({ onManage }: { onManage: () => void }) {
                 </button>
               ))}
             </div>
-            <button className="flex items-center gap-1 text-[11px] font-medium text-ink">
+            <button onClick={() => setPast(true)} className="flex items-center gap-1 text-[11px] font-medium text-ink">
               Past calls <Icon name="chevron" size={11} />
             </button>
           </div>
@@ -484,7 +631,7 @@ export default function Calls({ onManage }: { onManage: () => void }) {
           ) : (
             <>
               <div className="mt-5 flex items-baseline justify-between">
-                <p className="flex items-center gap-2 text-[10px] font-medium tracking-wider text-ink-soft">
+                <p className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[10px] font-medium tracking-wider text-ink-soft">
                   NEEDS YOUR RESPONSE
                   <span className="rounded-md bg-[#f1f1f4] px-1.5 py-0.5 text-[10px] text-ink">{requests.length}</span>
                 </p>
@@ -515,7 +662,16 @@ export default function Calls({ onManage }: { onManage: () => void }) {
                 {upcoming.length === 0 ? (
                   <p className="p-8 text-center text-[12px] text-ink-soft">No upcoming calls.</p>
                 ) : (
-                  upcoming.map((u, i) => <UpcomingRow key={u.id} u={u} first={i === 0} phase={phase} />)
+                  upcoming.map((u, i) => (
+                    <UpcomingRow
+                      key={u.id}
+                      u={u}
+                      first={i === 0}
+                      phase={phase}
+                      onJoin={() => setLobby(true)}
+                      onDetails={() => setUpDetails(u)}
+                    />
+                  ))
                 )}
               </div>
             </>
@@ -523,11 +679,18 @@ export default function Calls({ onManage }: { onManage: () => void }) {
         </section>
 
         <aside className="space-y-3">
-          <NextCall phase={phase} />
+          {upcoming.length > 0 ? (
+            <NextCall phase={phase} onJoin={() => setLobby(true)} />
+          ) : (
+            <div className="rounded-2xl bg-[#17171c] p-4 text-white">
+              <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px]">Next call</span>
+              <p className="mt-3 text-[12px] text-white/70">No upcoming calls. Accepted requests will show up here.</p>
+            </div>
+          )}
           <div className="flex items-center gap-2.5 rounded-2xl border border-line p-3.5 text-[11px] text-ink">
             <Icon name="sparkle" size={14} />
             <span className="flex-1 leading-4">Your AI agent spoke with 2 brands — Zomato and Lenskart</span>
-            <button className="flex items-center gap-0.5 font-medium">
+            <button onClick={() => setTab('Brands')} className="flex items-center gap-0.5 font-medium">
               View all <Icon name="chevron" size={11} />
             </button>
           </div>
@@ -545,6 +708,18 @@ export default function Calls({ onManage }: { onManage: () => void }) {
           }}
         />
       )}
+      {lobby && upcoming[0] && (
+        <LobbyModal
+          u={upcoming[0]}
+          onClose={() => setLobby(false)}
+          onJoin={() => {
+            setLobby(false)
+            pushToast(`You joined the call with ${upcoming[0].name.split(' ')[0]}`)
+          }}
+        />
+      )}
+      {upDetails && <UpcomingDetailsModal u={upDetails} onClose={() => setUpDetails(null)} />}
+      {past && <PastCallsModal onClose={() => setPast(false)} />}
       {decliningReq && (
         <DeclineModal r={decliningReq} onClose={() => setDeclining(null)} onConfirm={() => confirmDecline(decliningReq)} />
       )}
