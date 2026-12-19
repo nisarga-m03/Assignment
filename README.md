@@ -66,6 +66,8 @@ Shortcut: open `http://localhost:5173/?stage=dashboard` to skip straight to the 
   and Learn & Earn (course progress)
 - **AI agent toggle** (optional step): switch it on from the Bookings intro, the Calls page or Availability & pricing;
   the state is shared across those screens and the Brands page
+- **Chat assistant**: a floating Chat button (landing page and dashboard) with predetermined questions about bookings,
+  availability, refunds, the AI agent and payouts; typed questions are matched to the same answers
 - **Unsaved-changes modals** when leaving Availability or switching to Pricing, plus the save / saving / saved states
 
 ## Project structure

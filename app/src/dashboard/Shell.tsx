@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import Icon from './Icon'
 import { useStore } from './store'
+import ChatBot from '../components/ChatBot'
 
 export type Route =
   | 'home'
@@ -300,6 +301,7 @@ export default function Shell({
       <Toasts />
       <Notification onOpenBookings={() => onNavigate('bookings')} />
       <DemoControls />
+      <ChatBot raised={route === 'availability'} />
     </div>
   )
 }

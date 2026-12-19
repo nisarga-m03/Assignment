@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import Icon from '../dashboard/Icon'
+import ChatBot from '../components/ChatBot'
 
 /** Fades its children up the first time they scroll into view. */
 function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
@@ -117,7 +118,7 @@ function HeroVisual() {
   )
 }
 
-export default function Landing({ onSignIn }: { onSignIn: () => void }) {
+export default function Landing({ onSignIn, chat = true }: { onSignIn: () => void; chat?: boolean }) {
   return (
     <div className="min-h-screen bg-white text-ink">
       <nav className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-black/5 bg-white/85 px-8 backdrop-blur">
@@ -242,6 +243,8 @@ export default function Landing({ onSignIn }: { onSignIn: () => void }) {
         </button>
         </Reveal>
       </section>
+
+      {chat && <ChatBot />}
 
       <footer className="border-t border-line px-8 py-8">
         <div className="mx-auto flex max-w-[1100px] items-center justify-between text-[12px] text-ink-soft">

@@ -55,7 +55,7 @@ export default function App() {
 
   return (
     <>
-      <Landing onSignIn={() => setShowAuth(true)} />
+      <Landing onSignIn={() => setShowAuth(true)} chat={!showAuth} />
       {showAuth && (
         <AuthFlow
           onDone={(p, returning) => {
