@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Icon from '../Icon'
+import { Toggle } from '../../components/ui'
 import { useStore } from '../store'
 
 type Slot = { start: number; end: number } // minutes from midnight
@@ -613,7 +614,7 @@ export default function Availability({
   onHandle: (h: AvailabilityHandle) => void
   onFirstSave: () => void
 }) {
-  const { pushToast } = useStore()
+  const { pushToast, aiOn, toggleAi } = useStore()
   const [tab, setTab] = useState<'Availability' | 'Pricing'>('Availability')
   const [days, setDays] = useState(INITIAL_DAYS)
   const [rules, setRules] = useState(RECOMMENDED)
@@ -774,6 +775,20 @@ export default function Availability({
                 <button onClick={() => setRules(RECOMMENDED)} className="mt-3 text-[10px] font-semibold text-ink">
                   Reset to recommended
                 </button>
+              </section>
+
+              <section className="rounded-2xl border border-line p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-[13px] font-semibold">AI agent for brand calls</h3>
+                    <p className="mt-1.5 text-[10px] leading-4 text-ink-soft">
+                      Your AI agent talks to brands in your voice, finds out budget and timeline, and sends you a
+                      summary. Optional.
+                    </p>
+                  </div>
+                  <Toggle on={aiOn} onChange={toggleAi} label="AI agent for brand calls" />
+                </div>
+                <p className="mt-2.5 text-[10px] font-semibold text-ink">{aiOn ? 'On — taking brand calls' : 'Off'}</p>
               </section>
 
               <section className="rounded-2xl border border-line p-5">

@@ -84,6 +84,8 @@ type Store = {
   decline: (id: string) => void
   restore: (r: Request) => void
   cancelAll: () => void
+  aiOn: boolean
+  toggleAi: () => void
 }
 
 const Ctx = createContext<Store | null>(null)
@@ -93,6 +95,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [upcoming, setUpcoming] = useState(INITIAL_UPCOMING)
   const [phase, setPhase] = useState<CallPhase>('idle')
   const [toasts, setToasts] = useState<Toast[]>([])
+  const [aiOn, setAiOn] = useState(false)
   const nextId = useRef(1)
 
   const dismissToast = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), [])
@@ -136,12 +139,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       },
       decline: (id) => setRequests((rs) => rs.filter((x) => x.id !== id)),
       restore: (r) => setRequests((rs) => (rs.some((x) => x.id === r.id) ? rs : [r, ...rs])),
+      aiOn,
+      toggleAi: () => {
+        setAiOn((v) => !v)
+        pushToast(aiOn ? 'AI agent turned off · brand calls come to you' : 'AI agent turned on · it will take brand calls for you')
+      },
       cancelAll: () => {
         setUpcoming([])
         pushToast('All upcoming calls cancelled · guests were refunded')
       },
     }),
-    [requests, upcoming, phase, toasts, pushToast, dismissToast],
+    [requests, upcoming, phase, toasts, aiOn, pushToast, dismissToast],
   )
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

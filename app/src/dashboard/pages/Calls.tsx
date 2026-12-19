@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from '../Icon'
+import { Toggle } from '../../components/ui'
 import { rupees, useStore } from '../store'
 import type { Request, Upcoming } from '../store'
 
@@ -555,7 +556,7 @@ function PastCallsModal({ onClose }: { onClose: () => void }) {
 }
 
 export default function Calls({ onManage }: { onManage: () => void }) {
-  const { requests, upcoming, phase, accept, decline, restore, pushToast } = useStore()
+  const { requests, upcoming, phase, accept, decline, restore, pushToast, aiOn, toggleAi } = useStore()
   const [tab, setTab] = useState<'Brands' | 'Fans'>('Fans')
   const [details, setDetails] = useState<string | null>(null)
   const [declining, setDeclining] = useState<string | null>(null)
@@ -689,10 +690,19 @@ export default function Calls({ onManage }: { onManage: () => void }) {
           )}
           <div className="flex items-center gap-2.5 rounded-2xl border border-line p-3.5 text-[11px] text-ink">
             <Icon name="sparkle" size={14} />
-            <span className="flex-1 leading-4">Your AI agent spoke with 2 brands — Zomato and Lenskart</span>
-            <button onClick={() => setTab('Brands')} className="flex items-center gap-0.5 font-medium">
-              View all <Icon name="chevron" size={11} />
-            </button>
+            {aiOn ? (
+              <>
+                <span className="flex-1 leading-4">Your AI agent spoke with 2 brands — Zomato and Lenskart</span>
+                <button onClick={() => setTab('Brands')} className="flex items-center gap-0.5 font-medium">
+                  View all <Icon name="chevron" size={11} />
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="flex-1 leading-4">Let your AI agent take brand calls for you</span>
+                <Toggle on={aiOn} onChange={toggleAi} label="AI agent" />
+              </>
+            )}
           </div>
         </aside>
       </div>

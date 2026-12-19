@@ -64,6 +64,8 @@ Shortcut: open `http://localhost:5173/?stage=dashboard` to skip straight to the 
 - **Remaining sidebar pages** (mock data, fully interactive): Messages (chat threads), Analytics (range toggle and charts),
   Brands & Work (accept / decline), DM Automation (keyword rules), Scheduling Posts, Wallet & Earnings (withdraw),
   and Learn & Earn (course progress)
+- **AI agent toggle** (optional step): switch it on from the Bookings intro, the Calls page or Availability & pricing;
+  the state is shared across those screens and the Brands page
 - **Unsaved-changes modals** when leaving Availability or switching to Pricing, plus the save / saving / saved states
 
 ## Project structure

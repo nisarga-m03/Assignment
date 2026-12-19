@@ -1,6 +1,9 @@
 import Icon from '../Icon'
+import { Toggle } from '../../components/ui'
+import { useStore } from '../store'
 
 export default function BookingsIntro({ onSetup }: { onSetup: () => void }) {
+  const { aiOn, toggleAi } = useStore()
   return (
     <div className="px-10 pb-12 pt-10">
       <h1 className="text-[26px] font-semibold text-ink">Bookings</h1>
@@ -55,7 +58,8 @@ export default function BookingsIntro({ onSetup }: { onSetup: () => void }) {
           <span>GET STARTED · 2 STEPS + 2 s OPTIONAL</span>
           <span className="flex items-center gap-2 font-normal">
             <span className="h-[2px] w-4 bg-zinc-200" />
-            <span className="h-[2px] w-4 bg-zinc-200" />0 of 2 done
+            <span className={`h-[2px] w-4 ${aiOn ? 'bg-brand' : 'bg-zinc-200'}`} />
+            {aiOn ? 1 : 0} of 2 done
           </span>
         </div>
         <div className="grid grid-cols-2">
@@ -81,6 +85,10 @@ export default function BookingsIntro({ onSetup }: { onSetup: () => void }) {
             <p className="mt-1.5 text-[13px] text-ink-soft">
               Your AI agent talks in your voice, finds out budget and timeline, and sends you a summary.
             </p>
+            <div className="mt-5 flex items-center gap-3">
+              <Toggle on={aiOn} onChange={toggleAi} label="Let AI take brand calls" />
+              <span className="text-[12px] font-medium text-ink">{aiOn ? 'AI agent is on' : 'Turn on AI agent'}</span>
+            </div>
           </div>
         </div>
       </section>

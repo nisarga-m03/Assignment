@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import Icon from '../Icon'
+import { Toggle } from '../../components/ui'
 import { rupees, useStore } from '../store'
 
 function Page({ title, subtitle, action, children }: { title: string; subtitle: string; action?: ReactNode; children: ReactNode }) {
@@ -32,22 +33,6 @@ function Avatar({ name, size = 32 }: { name: string; size?: number }) {
 const card = 'rounded-2xl border border-line bg-white'
 const primaryBtn = 'h-10 rounded-xl bg-brand px-4 text-[12px] font-medium text-white hover:bg-black'
 const outlineBtn = 'h-9 rounded-lg border border-line bg-white px-3.5 text-[11px] font-medium text-ink hover:bg-zinc-50'
-
-function Toggle({ on, onChange, label }: { on: boolean; onChange: () => void; label: string }) {
-  return (
-    <button
-      role="switch"
-      aria-checked={on}
-      aria-label={label}
-      onClick={onChange}
-      className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${on ? 'bg-brand' : 'bg-[#d4d4da]'}`}
-    >
-      <span
-        className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${on ? 'left-[18px]' : 'left-0.5'}`}
-      />
-    </button>
-  )
-}
 
 /* ---------------- Messages ---------------- */
 
@@ -266,7 +251,7 @@ export function Analytics() {
 type Brand = { id: string; name: string; ask: string; budget: number; status: 'new' | 'accepted' | 'declined' }
 
 export function Brands() {
-  const { pushToast } = useStore()
+  const { pushToast, aiOn } = useStore()
   const [brands, setBrands] = useState<Brand[]>([
     { id: 'zomato', name: 'Zomato', ask: 'Instagram reel series on local food spots', budget: 45000, status: 'new' },
     { id: 'lenskart', name: 'Lenskart', ask: 'One-time story set for the summer campaign', budget: 25000, status: 'new' },
@@ -313,7 +298,10 @@ export function Brands() {
         ))}
       </div>
       <p className="mt-6 flex items-center gap-2 text-[11px] text-ink-soft">
-        <Icon name="sparkle" size={13} /> Your AI agent spoke with 2 of these brands and sent you a summary.
+        <Icon name="sparkle" size={13} />
+        {aiOn
+          ? 'Your AI agent spoke with 2 of these brands and sent you a summary.'
+          : 'Turn on your AI agent in Availability & pricing and it will take the first call with brands for you.'}
       </p>
     </Page>
   )
