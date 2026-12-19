@@ -5,6 +5,10 @@ for the Full Stack Developer assignment. Built with **React 19 + TypeScript + Ta
 
 There is no backend: all data is mocked in memory, so the whole flow can be exercised in the browser.
 
+Live demo: https://assignment-fde.vercel.app
+
+See the [walkthrough](docs/walkthrough.md) for step-by-step instructions and the features added beyond the design.
+
 ## Getting started
 
 Requires Node.js 20+.
