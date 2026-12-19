@@ -609,7 +609,9 @@ export default function Availability({
   onBack,
   onHandle,
   onFirstSave,
+  username,
 }: {
+  username: string
   onBack: () => void
   onHandle: (h: AvailabilityHandle) => void
   onFirstSave: () => void
@@ -814,11 +816,11 @@ export default function Availability({
         <Icon name="globe" size={13} className="text-ink-soft" />
         <div className="leading-3">
           <p className="text-[8px] text-ink-soft">Your booking page</p>
-          <p className="text-[10px] font-semibold text-ink">creator.link/nisarga</p>
+          <p className="text-[10px] font-semibold text-ink">creator.link/{username}</p>
         </div>
         <button
           onClick={() => {
-            navigator.clipboard?.writeText('creator.link/nisarga').catch(() => {})
+            navigator.clipboard?.writeText(`creator.link/${username}`).catch(() => {})
             pushToast('Booking link copied')
           }}
           className="h-8 rounded-full border border-line px-3 text-[10px] font-medium"

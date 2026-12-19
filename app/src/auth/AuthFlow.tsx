@@ -3,7 +3,7 @@ import type { ChangeEvent, KeyboardEvent } from 'react'
 import { BackButton, Button, FieldError, Modal, PasswordField, TextField } from '../components/ui'
 import PhotoCropper from './PhotoCropper'
 
-export type Profile = { firstName: string; lastName: string; username: string; photo: string | null }
+export type Profile = { firstName: string; lastName: string; username: string; photo: string | null; email?: string }
 
 type Step =
   | 'start'
@@ -66,7 +66,7 @@ function EmailChip({ email, onEdit }: { email: string; onEdit: () => void }) {
   )
 }
 
-export const EXISTING_PROFILE: Profile = { firstName: 'Nisarga', lastName: 'M', username: 'nisarga', photo: null }
+export const EXISTING_PROFILE: Profile = { firstName: 'Nisarga', lastName: 'M', username: 'nisarga', photo: null, email: 'nisarga@example.com' }
 
 export default function AuthFlow({
   onDone,
@@ -283,7 +283,7 @@ export default function AuthFlow({
   }
 
   // ---- profile ----
-  return <ProfileStep onDone={onDone} />
+  return <ProfileStep onDone={(p) => onDone({ ...p, email: email.trim() })} />
 }
 
 function OtpStep({ target, onBack, onVerified }: { target: string; onBack: () => void; onVerified: () => void }) {

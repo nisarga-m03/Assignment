@@ -43,6 +43,9 @@ export default function App() {
       <Dashboard
         firstName={profile?.firstName ?? 'Nisarga'}
         username={profile?.username ?? 'nisarga'}
+        fullName={profile ? `${profile.firstName} ${profile.lastName}`.trim() : 'Nisarga M'}
+        email={profile?.email ?? 'nisarga@example.com'}
+        photo={profile?.photo ?? null}
         onSignOut={() => {
           saveSession(null)
           setProfile(null)

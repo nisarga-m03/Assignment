@@ -12,10 +12,16 @@ import { Analytics, Brands, DmAutomation, Learn, Messages, SchedulingPosts, Wall
 export default function Dashboard({
   firstName,
   username,
+  fullName,
+  email,
+  photo,
   onSignOut,
 }: {
   firstName: string
   username: string
+  fullName: string
+  email: string
+  photo: string | null
   onSignOut: () => void
 }) {
   const [route, setRoute] = useState<Route>('home')
@@ -36,7 +42,7 @@ export default function Dashboard({
 
   return (
     <StoreProvider>
-      <Shell route={route} onNavigate={go} username={username} onSignOut={onSignOut}>
+      <Shell route={route} onNavigate={go} username={username} user={{ name: fullName, email, photo }} onSignOut={onSignOut}>
         <div key={route} className="page-enter">
         {route === 'home' && <Home name={firstName} username={username} onOpenBookings={() => go('bookings')} />}
         {route === 'bookings' &&
@@ -53,7 +59,7 @@ export default function Dashboard({
         {route === 'wallet' && <Wallet />}
         {route === 'learn' && <Learn />}
         {route === 'availability' && (
-          <Availability onBack={() => setRoute('bookings')} onHandle={onHandle} onFirstSave={() => setSetupDone(true)} />
+          <Availability username={username} onBack={() => setRoute('bookings')} onHandle={onHandle} onFirstSave={() => setSetupDone(true)} />
         )}
         </div>
       </Shell>

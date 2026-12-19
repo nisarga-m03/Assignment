@@ -16,6 +16,29 @@ export type Route =
   | 'wallet'
   | 'learn'
 
+export type User = { name: string; email: string; photo: string | null }
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('')
+
+function Avatar({ user, size }: { user: User; size: number }) {
+  return user.photo ? (
+    <img src={user.photo} alt="" className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />
+  ) : (
+    <span
+      className="flex shrink-0 items-center justify-center rounded-full bg-brand font-medium text-white"
+      style={{ width: size, height: size, fontSize: 10 }}
+    >
+      {initials(user.name)}
+    </span>
+  )
+}
+
 type NavItem = { label: string; icon: string; route?: Route; badge?: number }
 
 const SECTIONS: { title: string; items: NavItem[] }[] = [
@@ -49,11 +72,13 @@ function Sidebar({
   route,
   onNavigate,
   username,
+  user,
   onSignOut,
 }: {
   route: Route
   onNavigate: (r: Route) => void
   username: string
+  user: User
   onSignOut: () => void
 }) {
   const { pushToast } = useStore()
@@ -75,9 +100,7 @@ function Sidebar({
 
       <p className="mt-6 px-1 text-[10px] font-medium tracking-wider text-ink-soft">YOUR WEBSITE</p>
       <button className="mt-2 flex h-[50px] items-center gap-2.5 rounded-xl border border-[#e6e6ec] bg-white px-3 text-left">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-[10px] font-medium text-white">
-          NM
-        </span>
+        <Avatar user={user} size={28} />
         <span className="flex-1 truncate text-[12px] text-ink">creators.app/{username}</span>
         <Icon name="chevron" size={14} className="text-ink-soft" />
       </button>
@@ -129,12 +152,10 @@ function Sidebar({
           aria-expanded={menu}
           className="flex w-full items-center gap-2.5 rounded-xl border border-[#e6e6ec] bg-white p-2.5 text-left"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-[10px] font-medium text-white">
-            NM
-          </span>
+          <Avatar user={user} size={32} />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[12px] font-medium text-ink">Nisarga M</p>
-            <p className="truncate text-[10px] text-ink-soft">nisarga@example.com</p>
+            <p className="truncate text-[12px] font-medium text-ink">{user.name}</p>
+            <p className="truncate text-[10px] text-ink-soft">{user.email}</p>
           </div>
           <div className="flex flex-col text-ink-soft">
             <Icon name="chevronUp" size={12} />
@@ -285,18 +306,20 @@ export default function Shell({
   route,
   onNavigate,
   username,
+  user,
   onSignOut,
   children,
 }: {
   route: Route
   onNavigate: (r: Route) => void
   username: string
+  user: User
   onSignOut: () => void
   children: ReactNode
 }) {
   return (
     <div className="flex min-h-screen bg-white">
-      <Sidebar route={route} onNavigate={onNavigate} username={username} onSignOut={onSignOut} />
+      <Sidebar route={route} onNavigate={onNavigate} username={username} user={user} onSignOut={onSignOut} />
       <main className="min-w-0 flex-1">{children}</main>
       <Toasts />
       <Notification onOpenBookings={() => onNavigate('bookings')} />
