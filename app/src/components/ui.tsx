@@ -25,8 +25,8 @@ export function TextField({
 }: InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean; trailing?: ReactNode }) {
   return (
     <div
-      className={`flex h-12 items-center rounded-[10px] border bg-white px-4 focus-within:border-ink ${
-        invalid ? 'border-danger' : 'border-line'
+      className={`flex h-12 items-center rounded-[10px] border bg-white px-4 ${
+        invalid ? 'border-danger focus-within:border-danger' : 'border-line focus-within:border-ink'
       } ${className}`}
     >
       <input
